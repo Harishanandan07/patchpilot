@@ -1,0 +1,11 @@
+{
+  "description": "A model that misreads the bug: it edits the wrong line, so all 3 tries fail. Shows a realistic miss in the benchmark.",
+  "steps": [
+    {"tool": "list_files", "args": {"path": "."}},
+    {"tool": "read_file", "args": {"path": "strkit/text.py"}},
+    {"text": "I think the slice is too short.",
+     "tool": "edit_file", "args": {"path": "strkit/text.py", "old_text": "return s[: n - 3] + \"...\"", "new_text": "return s[:n] + \"...\""}},
+    {"tool": "run_tests", "args": {}},
+    {"tool": "finish", "args": {"summary": "Adjusted the slice in shorten()."}}
+  ]
+}

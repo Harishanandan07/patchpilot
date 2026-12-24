@@ -1,0 +1,66 @@
+{
+  "model": "scripted",
+  "started": "2026-12-22T15:34:18.458Z",
+  "finished": "2026-12-22T15:34:18.825Z",
+  "total": 4,
+  "fixed": 3,
+  "success_rate": 0.75,
+  "by_operator": {
+    "CMP_SWAP": {
+      "total": 1,
+      "fixed": 1
+    },
+    "ARITH_SWAP": {
+      "total": 1,
+      "fixed": 1
+    },
+    "OFF_BY_ONE": {
+      "total": 1,
+      "fixed": 1
+    },
+    "DROP_GUARD": {
+      "total": 1,
+      "fixed": 0
+    }
+  },
+  "by_seed": {
+    "mathkit": {
+      "total": 3,
+      "fixed": 3
+    },
+    "strkit": {
+      "total": 1,
+      "fixed": 0
+    }
+  },
+  "runs": [
+    {
+      "bug_id": "mathkit-001",
+      "fixed": true,
+      "tries": 1,
+      "tool_calls": 6,
+      "duration_s": 0.07
+    },
+    {
+      "bug_id": "mathkit-002",
+      "fixed": true,
+      "tries": 2,
+      "tool_calls": 8,
+      "duration_s": 0.12
+    },
+    {
+      "bug_id": "mathkit-003",
+      "fixed": true,
+      "tries": 1,
+      "tool_calls": 6,
+      "duration_s": 0.05
+    },
+    {
+      "bug_id": "strkit-001",
+      "fixed": false,
+      "tries": 3,
+      "tool_calls": 7,
+      "duration_s": 0.23
+    }
+  ]
+}

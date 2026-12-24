@@ -1,0 +1,14 @@
+{
+  "id": "mathkit-003",
+  "seed": "mathkit",
+  "operator": "OFF_BY_ONE",
+  "file": "mathkit/numbers.py",
+  "line": 8,
+  "failing_tests": [
+    "tests/test_numbers.py::test_factorial_five",
+    "tests/test_numbers.py::test_factorial_small"
+  ],
+  "issue_title": "factorial() gives results that are too big",
+  "issue_body": "Running test_factorial_five fails: AssertionError: expected 120, got 720. test_factorial_small also fails.",
+  "test_command": "python3 run_tests.py"
+}

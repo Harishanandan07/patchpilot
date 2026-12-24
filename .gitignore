@@ -1,0 +1,28 @@
+# Secrets: never commit
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Kage build output and root filesystems (big, machine-specific)
+*.o
+kage/kage
+rootfs/
+rootfs-lite/
+
+# PatchPilot run folders (copies of repos the agent worked on)
+workspace/
+
+# Run logs and benchmark results: keep only the committed samples
+events/*.jsonl
+!events/sample-*.jsonl
+results/*
+!results/sample-*.json
+!results/.gitkeep
+
+# Generated bugs: keep only a few samples
+bugs/*
+!bugs/sample-*/

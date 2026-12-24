@@ -1,0 +1,12 @@
+{
+  "description": "Fixes the factorial range on the first try (with one failed edit that the tool rejects).",
+  "steps": [
+    {"tool": "search_code", "args": {"text": "def factorial"}},
+    {"tool": "read_file", "args": {"path": "mathkit/numbers.py", "start_line": 1, "end_line": 12}},
+    {"text": "Trying an edit with the wrong indentation first.",
+     "tool": "edit_file", "args": {"path": "mathkit/numbers.py", "old_text": "for i in range(2, n + 2):\n    result *= i", "new_text": "for i in range(2, n + 1):\n    result *= i"}},
+    {"tool": "edit_file", "args": {"path": "mathkit/numbers.py", "old_text": "    for i in range(2, n + 2):", "new_text": "    for i in range(2, n + 1):"}},
+    {"tool": "run_tests", "args": {}},
+    {"tool": "finish", "args": {"summary": "factorial() looped one number too far (range(2, n + 2)), multiplying by n+1. Fixed to range(2, n + 1)."}}
+  ]
+}

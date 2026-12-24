@@ -1,0 +1,5 @@
+# PatchPilot uses only the Python standard library (3.10+).
+# Nothing to install to run it.
+#
+# Optional, for running the tests with pytest instead of unittest:
+# pytest>=7

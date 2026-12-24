@@ -1,0 +1,13 @@
+{
+  "id": "mathkit-001",
+  "seed": "mathkit",
+  "operator": "CMP_SWAP",
+  "file": "mathkit/numbers.py",
+  "line": 17,
+  "failing_tests": [
+    "tests/test_numbers.py::test_is_prime_squares"
+  ],
+  "issue_title": "is_prime() says perfect squares like 9 are prime",
+  "issue_body": "Running test_is_prime_squares fails: AssertionError: is_prime(9) should be False. Squares of primes (9, 25, 49) are reported as prime numbers.",
+  "test_command": "python3 run_tests.py"
+}

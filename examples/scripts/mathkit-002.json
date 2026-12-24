@@ -1,0 +1,16 @@
+{
+  "description": "Needs two attempts: the first edit is wrong, the retry fixes the real bug.",
+  "steps": [
+    {"tool": "list_files", "args": {"path": "."}},
+    {"tool": "read_file", "args": {"path": "mathkit/stats.py", "start_line": 1, "end_line": 40}},
+    {"text": "Maybe the division is the problem.",
+     "tool": "edit_file", "args": {"path": "mathkit/stats.py", "old_text": "(s[mid - 1] - s[mid]) / 2", "new_text": "(s[mid - 1] - s[mid]) // 2"}},
+    {"tool": "finish", "args": {"summary": "Changed the division in median()."}},
+
+    {"tool": "read_file", "args": {"path": "mathkit/stats.py", "start_line": 10, "end_line": 18}},
+    {"text": "The two middle values are subtracted instead of added.",
+     "tool": "edit_file", "args": {"path": "mathkit/stats.py", "old_text": "(s[mid - 1] - s[mid]) // 2", "new_text": "(s[mid - 1] + s[mid]) / 2"}},
+    {"tool": "run_tests", "args": {}},
+    {"tool": "finish", "args": {"summary": "median() subtracted the two middle values for even-length lists. It now averages them: (a + b) / 2."}}
+  ]
+}

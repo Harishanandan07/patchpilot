@@ -1,0 +1,12 @@
+{
+  "description": "Fixes the is_prime loop bound on the first try.",
+  "steps": [
+    {"text": "Let me look at the repository layout.", "tool": "list_files", "args": {"path": "."}},
+    {"tool": "search_code", "args": {"text": "def is_prime"}},
+    {"tool": "read_file", "args": {"path": "mathkit/numbers.py", "start_line": 1, "end_line": 30}},
+    {"text": "The loop stops before i*i == n, so 9 = 3*3 is never tested.",
+     "tool": "edit_file", "args": {"path": "mathkit/numbers.py", "old_text": "    while i * i < n:", "new_text": "    while i * i <= n:"}},
+    {"tool": "run_tests", "args": {}},
+    {"tool": "finish", "args": {"summary": "is_prime() stopped checking divisors one step early (i*i < n), so squares of primes were reported prime. Changed the loop bound to i*i <= n."}}
+  ]
+}

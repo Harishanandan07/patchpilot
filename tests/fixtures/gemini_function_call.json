@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {"text": "I should look at the stats module first.", "thought": true},
+          {"text": "Let me read the file."},
+          {
+            "functionCall": {"name": "read_file", "args": {"path": "mathkit/stats.py", "start_line": 1, "end_line": 40}},
+            "thoughtSignature": "c2lnbmF0dXJlLWJ5dGVz"
+          },
+          {"functionCall": {"name": "search_code", "args": {"text": "def median"}}}
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {"promptTokenCount": 812, "candidatesTokenCount": 41, "totalTokenCount": 853},
+  "modelVersion": "gemini-2.5-flash"
+}

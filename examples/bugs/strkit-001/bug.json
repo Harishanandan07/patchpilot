@@ -1,0 +1,13 @@
+{
+  "id": "strkit-001",
+  "seed": "strkit",
+  "operator": "DROP_GUARD",
+  "file": "strkit/text.py",
+  "line": 17,
+  "failing_tests": [
+    "tests/test_text.py::test_shorten_short_text_unchanged"
+  ],
+  "issue_title": "shorten() changes text that is already short enough",
+  "issue_body": "Running test_shorten_short_text_unchanged fails: AssertionError: expected 'hi', got 'hi...'. Short strings should be returned unchanged.",
+  "test_command": "python3 run_tests.py"
+}

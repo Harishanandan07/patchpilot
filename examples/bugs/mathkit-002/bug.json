@@ -1,0 +1,13 @@
+{
+  "id": "mathkit-002",
+  "seed": "mathkit",
+  "operator": "ARITH_SWAP",
+  "file": "mathkit/stats.py",
+  "line": 17,
+  "failing_tests": [
+    "tests/test_stats.py::test_median_even"
+  ],
+  "issue_title": "median() returns the wrong value for even-length lists",
+  "issue_body": "Running test_median_even fails: AssertionError: expected 2.5, got -0.5. Odd-length lists work fine.",
+  "test_command": "python3 run_tests.py"
+}
