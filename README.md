@@ -9,7 +9,10 @@ PatchPilot is the AI agent of a four-project bug-fixing pipeline
 `list_files`, `read_file`, `search_code`, `edit_file`, `run_tests`, `finish` — and loops until the tests pass.
 Every test run happens inside **Kage** (a container runtime written in C), so code written by the AI never runs directly on your machine.
 
-<!-- Demo GIF goes here (record with: PP_PROVIDER=scripted python -m patchpilot bench examples/bugs) -->
+![Demo: PatchPilot's first fix fails the tests, the second one passes](docs/demo.gif)
+
+*Fixing `mathkit-002`, shown in [Mission Control](https://github.com/Harishanandan07/mission-control): the first fix fails the tests in Kage,
+the second one passes. This is a slowed-down replay of a recorded run with the **scripted** provider, so the model's moves were fixed in advance.*
 
 - Pure Python 3.10+, **standard library only** (HTTP with `urllib`, no SDKs, no `requests`).
 - Providers: **Gemini** (REST), any **OpenAI-compatible** API (Groq, OpenRouter, ...), and a **scripted** fake model for tests and demos without an API key.
