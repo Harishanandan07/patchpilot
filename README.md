@@ -63,6 +63,7 @@ PatchPilot finds Kage at `../kage/kage` automatically. Set `KAGE_BIN` in `.env` 
 | File | Job |
 |---|---|
 | `patchpilot/__main__.py` | CLI: `fix`, `fix-local`, `bench` |
+| `patchpilot/runner.py` | Fixes one local bug folder; `fix-local` and every `bench` worker use it |
 | `patchpilot/agent.py` | The loop. **All prompts are at the top of this file.** |
 | `patchpilot/tools.py` | The 6 tools + path safety (no `..`, no absolute paths, symlinks resolved, `.env`/`.git` hidden) |
 | `patchpilot/llm.py` | `chat(messages, tools)`; Gemini / OpenAI-compatible / scripted providers; retry with backoff |
@@ -199,7 +200,7 @@ python3 -m unittest discover -s tests -t .     # no install needed
 # or: python3 -m pytest -q
 ```
 
-61 tests (2 of them run through the real Kage binary and are skipped if it is not built) cover: path confinement (`..`, absolute paths, symlink escapes, hidden `.env`/`.git`), exact-match edits,
+62 tests (2 of them run through the real Kage binary and are skipped if it is not built) cover: path confinement (`..`, absolute paths, symlink escapes, hidden `.env`/`.git`), exact-match edits,
 the agent loop with the scripted provider (first-try fix, retry with failure feedback, 25-call cap, max tries,
 API errors), that hidden `bug.json` fields never reach the model, Gemini request/response translation against
 recorded sample payloads (including thought signatures and parallel function calls), OpenAI translation,

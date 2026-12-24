@@ -5,6 +5,8 @@ import io
 import json
 import os
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -108,6 +110,16 @@ class BenchEndToEndTest(unittest.TestCase):
         self.env["PP_MODEL"] = "another-model"
         out = self.run_bench(workers=1)
         self.assertIn("0 cached", out)
+
+    def test_bench_from_command_line(self):
+        # Regression: run it the way a user does. On Windows, pool workers
+        # start fresh and cannot find functions defined in __main__.py.
+        cmd = [sys.executable, "-m", "patchpilot", "bench", str(EXAMPLES / "bugs"), "--workers", "2"]
+        p = subprocess.run(cmd, cwd=EXAMPLES.parent, env={**os.environ, **self.env},
+                           capture_output=True, text=True, timeout=120)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn(" of 4 ", p.stdout)
+        self.assertEqual(len(list((Path(self.tmp.name) / "events").glob("*.jsonl"))), 4)
 
 
 if __name__ == "__main__":
